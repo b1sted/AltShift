@@ -254,12 +254,12 @@ public final class MainActivity extends AppCompatActivity {
         try {
             statusExecutor.execute(() -> {
                 try {
-                    boolean keyboardPresent = KeyboardPresenceMonitor
-                            .isPhysicalKeyboardAvailable(appContext);
+                    KeyboardPresenceMonitor.KeyboardState state =
+                            KeyboardPresenceMonitor.readState(appContext);
                     boolean imeActive = InputMethodSwitcher.isAltShiftActive(appContext);
 
                     runOnUiThread(() -> applyStatus(
-                            generation, keyboardPresent, imeActive));
+                            generation, state, imeActive));
                 } catch (RuntimeException exception) {
                     Log.e(TAG, "Unable to refresh the status badge", exception);
                 }
@@ -269,21 +269,35 @@ public final class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void applyStatus(int generation, boolean keyboardPresent, boolean imeActive) {
+    private void applyStatus(
+            int generation,
+            KeyboardPresenceMonitor.KeyboardState keyboardState,
+            boolean imeActive) {
         if (generation != statusGeneration || binding == null) {
             return;
         }
 
-        String keyboardStatus = getString(keyboardPresent
-                ? R.string.status_keyboard_connected
-                : R.string.status_keyboard_disconnected);
+        int keyboardStatusRes;
+        if (keyboardState.disabled()) {
+            keyboardStatusRes = R.string.status_keyboard_disabled;
+        } else if (keyboardState.present()) {
+            keyboardStatusRes = R.string.status_keyboard_connected;
+        } else {
+            keyboardStatusRes = R.string.status_keyboard_disconnected;
+        }
+
+        String keyboardStatus = getString(keyboardStatusRes);
         String imeStatus = getString(imeActive
                 ? R.string.status_ime_active
                 : R.string.status_ime_inactive);
         binding.statusText.setText(getString(
                 R.string.status_badge_format, keyboardStatus, imeStatus));
+        binding.statusText.setClickable(keyboardState.disabled());
+        binding.statusText.setOnClickListener(keyboardState.disabled()
+                ? view -> KeyboardRecoveryActivity.start(this)
+                : null);
 
-        int dotColor = getColor(keyboardPresent && imeActive
+        int dotColor = getColor(keyboardState.present() && imeActive
                 ? R.color.brand_success
                 : R.color.brand_error);
         binding.statusDot.setBackgroundTintList(ColorStateList.valueOf(dotColor));

@@ -49,6 +49,7 @@
     <string name="status_badge_format">%1$s · %2$s</string>
     <string name="status_keyboard_connected">Keyboard connected</string>
     <string name="status_keyboard_disconnected">Keyboard disconnected</string>
+    <string name="status_keyboard_disabled">Keyboard disabled by system</string>
     <string name="status_ime_active">IME active</string>
     <string name="status_ime_inactive">IME inactive</string>
 
@@ -186,6 +187,7 @@
     <string name="about_active_ime_label">Active IME</string>
     <string name="about_auto_switch_label">Auto-switch mode</string>
     <string name="about_keyboard_none">None connected</string>
+    <string name="about_keyboard_disabled_format">%1$s (disabled by system)</string>
     <string name="about_hardware_ids_unknown">N/A</string>
     <string name="about_hardware_ids_format" translatable="false">VID: 0x%1$04x, PID: 0x%2$04x</string>
     <string name="about_auto_switch_autonomous">Autonomous (WRITE_SECURE_SETTINGS)</string>

@@ -47,6 +47,7 @@
     <string name="status_badge_format">%1$s · %2$s</string>
     <string name="status_keyboard_connected">Клавиатура подключена</string>
     <string name="status_keyboard_disconnected">Клавиатура отключена</string>
+    <string name="status_keyboard_disabled">Клавиатура отключена системой</string>
     <string name="status_ime_active">IME активен</string>
     <string name="status_ime_inactive">IME неактивен</string>
 
@@ -180,6 +181,7 @@
     <string name="about_active_ime_label">Активный IME</string>
     <string name="about_auto_switch_label">Режим автопереключения</string>
     <string name="about_keyboard_none">Не подключена</string>
+    <string name="about_keyboard_disabled_format">%1$s (отключена системой)</string>
     <string name="about_hardware_ids_unknown">Н/Д</string>
     <string name="about_auto_switch_autonomous">Автономный (WRITE_SECURE_SETTINGS)</string>
     <string name="about_auto_switch_interactive">Интерактивный (Dynamic Island)</string>
