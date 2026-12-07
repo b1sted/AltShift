@@ -68,6 +68,8 @@ Physical keyboard attachment is not a start condition. While detached, the watch
 
 It performs no polling and holds no wake lock: the foreground service simply keeps the process unfrozen so the existing input-device listener can receive callbacks. While AltShift is the active IME and the user is typing, no watchdog runs, so the event-driven typing path and its zero idle overhead are unchanged.
 
+A keyboard can also be **present but disabled** at the input layer (for example, Lenovo ZUI can disable it after a `KEYCODE_KEYBOARD_REVERSE` event). Such a device stays in `InputManager` but delivers no keys. AltShift distinguishes this state from a missing keyboard: the Dynamic Island and the watchdog notification say "Keyboard disabled by system", and the **Restore** action opens a recovery screen with the restore-key/reconnect/restart steps and a re-check button. The app cannot re-enable the device itself because the platform protects that operation with the `DISABLE_INPUT_DEVICE` permission.
+
 ## Features
 
 - **Full Russian PC layout emulation (ЙЦУКЕН)**: Complete letter, punctuation, and number-row mapping (`1..0`, `-`, `=`) with strict CapsLock isolation. CapsLock affects only alphabetic keys and never inverts digits or symbols.

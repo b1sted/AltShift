@@ -49,6 +49,7 @@
     <string name="status_badge_format">%1$s · %2$s</string>
     <string name="status_keyboard_connected">Keyboard connected</string>
     <string name="status_keyboard_disconnected">Keyboard disconnected</string>
+    <string name="status_keyboard_disabled">Keyboard disabled by system</string>
     <string name="status_ime_active">IME active</string>
     <string name="status_ime_inactive">IME inactive</string>
 
@@ -102,12 +103,41 @@
     <string name="notification_watchdog_text">Connect a hardware keyboard to resume AltShift. The monitor stops as soon as a keyboard is attached.</string>
     <string name="notification_watchdog_monitoring_title">Monitoring keyboard connection</string>
     <string name="notification_watchdog_monitoring_text">AltShift stays ready while another keyboard is selected.</string>
+    <string name="notification_watchdog_disabled_title">Keyboard disabled by system</string>
+    <string name="notification_watchdog_disabled_text">The keyboard is connected but disabled at the input level. Press the restore key on the keyboard or reconnect it.</string>
+    <string name="notification_keyboard_disabled_title">Keyboard disabled by system</string>
+    <string name="notification_keyboard_disabled_text">AltShift cannot receive keys from the physical keyboard because Android disabled it. Tap for recovery steps.</string>
+    <string name="notification_keyboard_disabled_text_named">AltShift cannot receive keys from “%1$s” because Android disabled it. Tap for recovery steps.</string>
+    <string name="notification_keyboard_disabled_action">Recovery steps</string>
     <string name="prompt_keyboard_reconnected">Keyboard reconnected</string>
+    <string name="prompt_keyboard_disabled">Keyboard disabled by system</string>
+    <string name="prompt_keyboard_disabled_action">Restore</string>
     <string name="prompt_dismiss">Dismiss</string>
+
+    <string name="keyboard_recovery_title">Keyboard disabled</string>
+    <string name="keyboard_recovery_active_title">Keyboard active</string>
+    <string name="keyboard_recovery_heading">The keyboard is connected but disabled</string>
+    <string name="keyboard_recovery_absent_heading">Keyboard not connected</string>
+    <string name="keyboard_recovery_message_named">Android disabled “%1$s” at the input level. AltShift cannot receive key presses until the keyboard is enabled again.</string>
+    <string name="keyboard_recovery_message_generic">Android disabled the physical keyboard at the input level. AltShift cannot receive key presses until it is enabled again.</string>
+    <string name="keyboard_recovery_absent_message">The physical keyboard is not connected right now. Connect it and tap Check again.</string>
+    <string name="keyboard_recovery_step_1">Press the restore key on the keyboard, if it has one. It is often a key with a keyboard icon.</string>
+    <string name="keyboard_recovery_step_2">Or detach the keyboard from the tablet and attach it again.</string>
+    <string name="keyboard_recovery_step_3">If that does not help, restart the device.</string>
+    <string name="keyboard_recovery_retry">Check again</string>
+    <string name="keyboard_recovery_settings">Keyboard settings</string>
+    <string name="keyboard_recovery_close">Close</string>
+    <string name="keyboard_recovery_still_disabled">The keyboard is still disabled.</string>
+    <string name="keyboard_recovery_waiting">Waiting for the keyboard.</string>
+    <string name="keyboard_recovery_active_heading">The keyboard is active again</string>
+    <string name="keyboard_recovery_active_message">AltShift will resume automatically.</string>
+    <string name="keyboard_recovery_active_status">Keyboard enabled.</string>
 
     <string name="ime_fallback_message">Physical keyboard disconnected. Switch to an on-screen keyboard.</string>
     <string name="ime_fallback_action">Switch keyboard</string>
     <string name="ime_fallback_no_keyboard_message">No on-screen keyboard is enabled. Enable a virtual keyboard in settings to type on screen.</string>
+    <string name="ime_fallback_keyboard_disabled_message">The physical keyboard is disabled by the system. Press the restore key on the keyboard or reconnect it.</string>
+    <string name="ime_fallback_recovery_action">Recovery steps</string>
     <string name="ime_fallback_settings_action">Open Keyboard Settings</string>
 
     <string name="language_section_title">Language switch</string>
@@ -157,6 +187,7 @@
     <string name="about_active_ime_label">Active IME</string>
     <string name="about_auto_switch_label">Auto-switch mode</string>
     <string name="about_keyboard_none">None connected</string>
+    <string name="about_keyboard_disabled_format">%1$s (disabled by system)</string>
     <string name="about_hardware_ids_unknown">N/A</string>
     <string name="about_hardware_ids_format" translatable="false">VID: 0x%1$04x, PID: 0x%2$04x</string>
     <string name="about_auto_switch_autonomous">Autonomous (WRITE_SECURE_SETTINGS)</string>

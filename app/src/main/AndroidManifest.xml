@@ -71,6 +71,12 @@
             android:noHistory="true"
             android:exported="false" />
 
+        <activity
+            android:name=".ui.KeyboardRecoveryActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.AltShift" />
+
         <service
             android:name=".service.HardwareInputService"
             android:exported="true"

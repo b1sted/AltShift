@@ -84,16 +84,21 @@ public final class AboutDialog {
     }
 
     private static Diagnostics readDiagnostics(Context context) {
-        InputDevice keyboard = KeyboardPresenceMonitor.findPhysicalKeyboard(context);
+        KeyboardPresenceMonitor.KeyboardState state =
+                KeyboardPresenceMonitor.readState(context);
+        InputDevice keyboard = state.present() || state.disabled()
+                ? KeyboardPresenceMonitor.findPhysicalKeyboard(context, true)
+                : null;
 
         return new Diagnostics(
-                readKeyboardName(context, keyboard),
+                readKeyboardName(context, keyboard, state.disabled()),
                 readHardwareIds(context, keyboard),
                 readActiveInputMethod(context),
                 readAutoSwitchMode(context));
     }
 
-    private static String readKeyboardName(Context context, InputDevice keyboard) {
+    private static String readKeyboardName(
+            Context context, InputDevice keyboard, boolean disabled) {
         if (keyboard == null) {
             return context.getString(R.string.about_keyboard_none);
         }
@@ -101,6 +106,10 @@ public final class AboutDialog {
         String name = keyboard.getName();
         if (TextUtils.isEmpty(name)) {
             return context.getString(R.string.about_value_unknown);
+        }
+
+        if (disabled) {
+            return context.getString(R.string.about_keyboard_disabled_format, name);
         }
 
         return name;

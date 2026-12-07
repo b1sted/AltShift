@@ -47,6 +47,7 @@
     <string name="status_badge_format">%1$s · %2$s</string>
     <string name="status_keyboard_connected">Клавиатура подключена</string>
     <string name="status_keyboard_disconnected">Клавиатура отключена</string>
+    <string name="status_keyboard_disabled">Клавиатура отключена системой</string>
     <string name="status_ime_active">IME активен</string>
     <string name="status_ime_inactive">IME неактивен</string>
 
@@ -97,12 +98,41 @@
     <string name="notification_watchdog_text">Подключите физическую клавиатуру, чтобы снова пользоваться AltShift. Как только клавиатура подключится, отслеживание прекратится.</string>
     <string name="notification_watchdog_monitoring_title">Отслеживание подключения клавиатуры</string>
     <string name="notification_watchdog_monitoring_text">AltShift остаётся готовым, пока активна другая клавиатура.</string>
+    <string name="notification_watchdog_disabled_title">Клавиатура отключена системой</string>
+    <string name="notification_watchdog_disabled_text">Клавиатура подключена, но отключена на уровне ввода. Нажмите клавишу восстановления на клавиатуре или переподключите её.</string>
+    <string name="notification_keyboard_disabled_title">Клавиатура отключена системой</string>
+    <string name="notification_keyboard_disabled_text">AltShift не может принимать клавиши с физической клавиатуры: Android отключил её. Нажмите, чтобы открыть инструкцию.</string>
+    <string name="notification_keyboard_disabled_text_named">AltShift не может принимать клавиши с «%1$s»: Android отключил её. Нажмите, чтобы открыть инструкцию.</string>
+    <string name="notification_keyboard_disabled_action">Инструкция</string>
     <string name="prompt_keyboard_reconnected">Клавиатура подключена</string>
+    <string name="prompt_keyboard_disabled">Клавиатура отключена системой</string>
+    <string name="prompt_keyboard_disabled_action">Восстановить</string>
     <string name="prompt_dismiss">Скрыть</string>
+
+    <string name="keyboard_recovery_title">Клавиатура отключена</string>
+    <string name="keyboard_recovery_active_title">Клавиатура активна</string>
+    <string name="keyboard_recovery_heading">Клавиатура подключена, но отключена</string>
+    <string name="keyboard_recovery_absent_heading">Клавиатура не подключена</string>
+    <string name="keyboard_recovery_message_named">Android отключил «%1$s» на уровне ввода. AltShift не сможет принимать нажатия, пока клавиатура не будет включена снова.</string>
+    <string name="keyboard_recovery_message_generic">Android отключил физическую клавиатуру на уровне ввода. AltShift не сможет принимать нажатия, пока она не будет включена снова.</string>
+    <string name="keyboard_recovery_absent_message">Физическая клавиатура сейчас не подключена. Подключите её и нажмите «Проверить снова».</string>
+    <string name="keyboard_recovery_step_1">Нажмите клавишу восстановления на клавиатуре, если она есть. Обычно это клавиша с изображением клавиатуры.</string>
+    <string name="keyboard_recovery_step_2">Либо отсоедините клавиатуру от планшета и подключите её снова.</string>
+    <string name="keyboard_recovery_step_3">Если это не помогло, перезагрузите устройство.</string>
+    <string name="keyboard_recovery_retry">Проверить снова</string>
+    <string name="keyboard_recovery_settings">Настройки клавиатуры</string>
+    <string name="keyboard_recovery_close">Закрыть</string>
+    <string name="keyboard_recovery_still_disabled">Клавиатура всё ещё отключена.</string>
+    <string name="keyboard_recovery_waiting">Ожидание клавиатуры.</string>
+    <string name="keyboard_recovery_active_heading">Клавиатура снова активна</string>
+    <string name="keyboard_recovery_active_message">AltShift продолжит работу автоматически.</string>
+    <string name="keyboard_recovery_active_status">Клавиатура включена.</string>
 
     <string name="ime_fallback_message">Физическая клавиатура отключена. Выберите экранную клавиатуру.</string>
     <string name="ime_fallback_action">Сменить клавиатуру</string>
     <string name="ime_fallback_no_keyboard_message">Экранная клавиатура не включена. Включите её в настройках, чтобы печатать с экрана.</string>
+    <string name="ime_fallback_keyboard_disabled_message">Физическая клавиатура отключена системой. Нажмите клавишу восстановления на клавиатуре или переподключите её.</string>
+    <string name="ime_fallback_recovery_action">Инструкция</string>
     <string name="ime_fallback_settings_action">Открыть настройки клавиатуры</string>
 
     <string name="language_section_title">Переключение раскладки</string>
@@ -151,6 +181,7 @@
     <string name="about_active_ime_label">Активный IME</string>
     <string name="about_auto_switch_label">Режим автопереключения</string>
     <string name="about_keyboard_none">Не подключена</string>
+    <string name="about_keyboard_disabled_format">%1$s (отключена системой)</string>
     <string name="about_hardware_ids_unknown">Н/Д</string>
     <string name="about_auto_switch_autonomous">Автономный (WRITE_SECURE_SETTINGS)</string>
     <string name="about_auto_switch_interactive">Интерактивный (Dynamic Island)</string>

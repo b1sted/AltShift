@@ -68,7 +68,37 @@ public final class KeyboardPromptOverlay {
      * invoke it.
      */
     public static boolean show(Context context, Runnable onSwitch, Runnable onDismissed) {
-        if (context == null || onSwitch == null) {
+        return show(
+                context,
+                R.string.prompt_keyboard_reconnected,
+                R.string.notification_switch_back,
+                onSwitch,
+                onDismissed);
+    }
+
+    /**
+     * Shows a prompt for a keyboard that Android disabled at the input layer.
+     * The action opens recovery instructions; the app cannot re-enable the
+     * device itself because the platform protects that operation with a
+     * signature permission.
+     */
+    public static boolean showDisabled(
+            Context context, Runnable onHelp, Runnable onDismissed) {
+        return show(
+                context,
+                R.string.prompt_keyboard_disabled,
+                R.string.prompt_keyboard_disabled_action,
+                onHelp,
+                onDismissed);
+    }
+
+    private static boolean show(
+            Context context,
+            int messageResId,
+            int actionResId,
+            Runnable onAction,
+            Runnable onDismissed) {
+        if (context == null || onAction == null) {
             return false;
         }
 
@@ -89,14 +119,16 @@ public final class KeyboardPromptOverlay {
         synchronized (LOCK) {
             KeyboardPromptOverlay current = active;
             if (current != null && current.shown) {
-                current.refreshAutoDismiss(onSwitch, onDismissed);
+                current.refreshAutoDismiss(
+                        messageResId, actionResId, onAction, onDismissed);
 
                 return true;
             }
         }
 
         KeyboardPromptOverlay overlay = new KeyboardPromptOverlay(appContext);
-        if (!overlay.showInternal(onSwitch, onDismissed)) {
+        if (!overlay.showInternal(
+                messageResId, actionResId, onAction, onDismissed)) {
             return false;
         }
 
@@ -113,10 +145,20 @@ public final class KeyboardPromptOverlay {
         return true;
     }
 
-    private void refreshAutoDismiss(Runnable switchAction, Runnable dismissedAction) {
+    private void refreshAutoDismiss(
+            int messageResId,
+            int actionResId,
+            Runnable action,
+            Runnable dismissedAction) {
         synchronized (LOCK) {
-            onSwitch = switchAction;
+            onSwitch = action;
             onDismissed = dismissedAction;
+
+            ViewKeyboardPromptBinding local = binding;
+            if (local != null) {
+                local.promptText.setText(messageResId);
+                local.promptAction.setText(actionResId);
+            }
         }
 
         handler.removeCallbacks(dismissRunnable);
@@ -135,7 +177,11 @@ public final class KeyboardPromptOverlay {
         }
     }
 
-    private boolean showInternal(Runnable switchAction, Runnable dismissedAction) {
+    private boolean showInternal(
+            int messageResId,
+            int actionResId,
+            Runnable switchAction,
+            Runnable dismissedAction) {
         if (windowManager == null) {
             return false;
         }
@@ -154,6 +200,8 @@ public final class KeyboardPromptOverlay {
 
         configureCardWidth(inflated);
         applyThemeTint(inflated);
+        inflated.promptText.setText(messageResId);
+        inflated.promptAction.setText(actionResId);
         inflated.promptAction.setOnClickListener(view -> runSwitchAction());
         inflated.promptClose.setOnClickListener(view -> dismissByUser());
 
