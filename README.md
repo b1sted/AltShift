@@ -1,3 +1,7 @@
+<p align="center">
+    <img src=".github/assets/altshift-logo-512.png" alt="AltShift" width="128" height="128" />
+</p>
+
 <h3 align="center">AltShift</h3>
 
 <p align="center">
