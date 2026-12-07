@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108" role="img" aria-label="AltShift">
+  <title>AltShift</title>
+  <rect width="108" height="108" rx="24" fill="#3F51B5" />
+  <g transform="translate(54 54) scale(1.12) translate(-54 -54)">
+    <path
+      d="M30,38 L78,38 A7,7 0 0 1 85,45 L85,63 A7,7 0 0 1 78,70 L30,70 A7,7 0 0 1 23,63 L23,45 A7,7 0 0 1 30,38 Z"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="4"
+      stroke-linejoin="round" />
+    <path
+      d="M35,48 L43,48 L43,44 L51,54 L43,64 L43,60 L35,60 Z"
+      fill="#FFFFFF"
+      stroke="none" />
+    <path
+      d="M73,48 L65,48 L65,44 L57,54 L65,64 L65,60 L73,60 Z"
+      fill="#FFFFFF"
+      stroke="none" />
+    <path
+      d="M38,65 L70,65 L70,68 L38,68 Z"
+      fill="#FFFFFF"
+      stroke="none" />
+  </g>
+</svg>
