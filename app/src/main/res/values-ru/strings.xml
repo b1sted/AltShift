@@ -97,7 +97,15 @@
     <string name="notification_watchdog_text">Подключите физическую клавиатуру, чтобы снова пользоваться AltShift. Как только клавиатура подключится, отслеживание прекратится.</string>
     <string name="notification_watchdog_monitoring_title">Отслеживание подключения клавиатуры</string>
     <string name="notification_watchdog_monitoring_text">AltShift остаётся готовым, пока активна другая клавиатура.</string>
+    <string name="notification_watchdog_disabled_title">Клавиатура отключена системой</string>
+    <string name="notification_watchdog_disabled_text">Клавиатура подключена, но отключена на уровне ввода. Нажмите клавишу восстановления на клавиатуре или переподключите её.</string>
+    <string name="notification_keyboard_disabled_title">Клавиатура отключена системой</string>
+    <string name="notification_keyboard_disabled_text">AltShift не может принимать клавиши с физической клавиатуры: Android отключил её. Нажмите, чтобы открыть инструкцию.</string>
+    <string name="notification_keyboard_disabled_text_named">AltShift не может принимать клавиши с «%1$s»: Android отключил её. Нажмите, чтобы открыть инструкцию.</string>
+    <string name="notification_keyboard_disabled_action">Инструкция</string>
     <string name="prompt_keyboard_reconnected">Клавиатура подключена</string>
+    <string name="prompt_keyboard_disabled">Клавиатура отключена системой</string>
+    <string name="prompt_keyboard_disabled_action">Восстановить</string>
     <string name="prompt_dismiss">Скрыть</string>
 
     <string name="keyboard_recovery_title">Клавиатура отключена</string>
@@ -122,6 +130,8 @@
     <string name="ime_fallback_message">Физическая клавиатура отключена. Выберите экранную клавиатуру.</string>
     <string name="ime_fallback_action">Сменить клавиатуру</string>
     <string name="ime_fallback_no_keyboard_message">Экранная клавиатура не включена. Включите её в настройках, чтобы печатать с экрана.</string>
+    <string name="ime_fallback_keyboard_disabled_message">Физическая клавиатура отключена системой. Нажмите клавишу восстановления на клавиатуре или переподключите её.</string>
+    <string name="ime_fallback_recovery_action">Инструкция</string>
     <string name="ime_fallback_settings_action">Открыть настройки клавиатуры</string>
 
     <string name="language_section_title">Переключение раскладки</string>

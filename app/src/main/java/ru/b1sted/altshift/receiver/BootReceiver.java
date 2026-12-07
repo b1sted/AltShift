@@ -124,10 +124,18 @@ public final class BootReceiver extends BroadcastReceiver {
                 return;
             }
 
-            boolean keyboardPresent = KeyboardPresenceMonitor
-                    .isPhysicalKeyboardAvailable(appContext);
+            KeyboardPresenceMonitor.KeyboardState state =
+                    KeyboardPresenceMonitor.readState(appContext);
+            boolean keyboardPresent = state.present();
+            boolean keyboardDisabled = state.disabled();
 
             HardwareInputService.startKeyboardMonitor(appContext);
+
+            if (keyboardDisabled) {
+                KeyboardWatchdogService.reconcile(appContext, false, true);
+
+                return;
+            }
 
             if (!keyboardPresent) {
                 KeyboardWatchdogService.reconcile(appContext, false);

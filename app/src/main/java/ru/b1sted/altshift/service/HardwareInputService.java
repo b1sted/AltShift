@@ -28,6 +28,7 @@ import ru.b1sted.altshift.databinding.ViewImeFallbackBinding;
 import ru.b1sted.altshift.model.HotkeyBinding;
 import ru.b1sted.altshift.model.LanguageSwitchShortcut;
 import ru.b1sted.altshift.storage.HotkeyRepository;
+import ru.b1sted.altshift.ui.KeyboardRecoveryActivity;
 import ru.b1sted.altshift.ui.SwitchBackActivity;
 import ru.b1sted.altshift.ui.ThemeController;
 
@@ -44,6 +45,7 @@ public final class HardwareInputService extends InputMethodService {
     private volatile HotkeyBinding[] bindings = new HotkeyBinding[0];
     private volatile LanguageSwitchShortcut languageShortcut = LanguageSwitchShortcut.DEFAULT;
     private volatile boolean keyboardPresent;
+    private volatile boolean keyboardDisabled;
     private volatile boolean alternativeImeAvailable = true;
     private volatile boolean shuttingDown;
 
@@ -61,6 +63,7 @@ public final class HardwareInputService extends InputMethodService {
 
         State state = KeyboardMonitor.acquire(this);
         keyboardPresent = state.keyboardPresent();
+        keyboardDisabled = state.keyboardDisabled();
         alternativeImeAvailable = state.alternativeImeAvailable();
         mainHandler.post(refreshInputViewTask);
     }
@@ -265,12 +268,14 @@ public final class HardwareInputService extends InputMethodService {
         KeyboardMonitor.requestSoftKeyboardSwitch(true);
     }
 
-    private void onKeyboardStateReconciled(boolean present, boolean alternative) {
+    private void onKeyboardStateReconciled(
+            boolean present, boolean disabled, boolean alternative) {
         if (shuttingDown) {
             return;
         }
 
         keyboardPresent = present;
+        keyboardDisabled = disabled;
         alternativeImeAvailable = alternative;
         mainHandler.post(refreshInputViewTask);
     }
@@ -290,9 +295,26 @@ public final class HardwareInputService extends InputMethodService {
             return;
         }
 
+        Context viewContext = local.getRoot().getContext();
+        if (keyboardDisabled) {
+            local.fallbackMessage.setText(
+                    viewContext.getString(R.string.ime_fallback_keyboard_disabled_message));
+            local.switchKeyboardButton.setVisibility(View.GONE);
+            local.openKeyboardSettingsButton.setVisibility(View.VISIBLE);
+            local.openKeyboardSettingsButton.setText(
+                    R.string.ime_fallback_recovery_action);
+            local.openKeyboardSettingsButton.setOnClickListener(
+                    view -> openKeyboardRecovery());
+
+            return;
+        }
+
         boolean stranded = !keyboardPresent && !alternativeImeAvailable;
 
-        Context viewContext = local.getRoot().getContext();
+        local.openKeyboardSettingsButton.setText(
+                R.string.ime_fallback_settings_action);
+        local.openKeyboardSettingsButton.setOnClickListener(
+                view -> openKeyboardSettings());
         local.fallbackMessage.setText(viewContext.getString(stranded
                 ? R.string.ime_fallback_no_keyboard_message
                 : R.string.ime_fallback_message));
@@ -310,6 +332,10 @@ public final class HardwareInputService extends InputMethodService {
         } catch (RuntimeException exception) {
             Log.w(TAG, "Unable to open keyboard settings", exception);
         }
+    }
+
+    private void openKeyboardRecovery() {
+        KeyboardRecoveryActivity.start(this);
     }
 
     private void reloadConfiguration() {
@@ -445,6 +471,8 @@ public final class HardwareInputService extends InputMethodService {
         private volatile WeakReference<HardwareInputService> serviceRef =
                 new WeakReference<>(null);
         private volatile boolean keyboardPresent;
+        private volatile boolean keyboardDisabled;
+        private volatile String keyboardName;
         private volatile boolean alternativeImeAvailable = true;
         private boolean warningPosted;
         private boolean initialized;
@@ -483,6 +511,7 @@ public final class HardwareInputService extends InputMethodService {
 
                 return new State(
                         monitor.keyboardPresent,
+                        monitor.keyboardDisabled,
                         monitor.alternativeImeAvailable);
             }
         }
@@ -592,35 +621,44 @@ public final class HardwareInputService extends InputMethodService {
         }
 
         private void reconcile() {
-            boolean present = KeyboardPresenceMonitor.isPhysicalKeyboardAvailable(appContext);
+            KeyboardPresenceMonitor.KeyboardState state =
+                    KeyboardPresenceMonitor.readState(appContext);
+            boolean present = state.present();
+            boolean disabled = state.disabled();
             boolean alternative = InputMethodSwitcher.hasAlternativeInputMethod(appContext);
             boolean changed = !initialized
                     || present != keyboardPresent
-                    || (!present && alternative != alternativeImeAvailable);
+                    || disabled != keyboardDisabled
+                    || (!present && !disabled
+                            && alternative != alternativeImeAvailable);
 
             keyboardPresent = present;
+            keyboardDisabled = disabled;
+            keyboardName = state.deviceName();
             alternativeImeAvailable = alternative;
             initialized = true;
 
             // Reconcile before applying the transition so a pending detach
             // hand-off is not cancelled by the active-IME check of this cycle.
-            KeyboardWatchdogService.reconcile(appContext, present);
+            KeyboardWatchdogService.reconcile(appContext, present, disabled);
 
             if (changed) {
                 Log.i(TAG, "Keyboard state changed: present=" + present
+                        + ", disabled=" + disabled
                         + ", alternative=" + alternative);
-                applyKeyboardState(present, alternative);
+                applyKeyboardState(present, disabled, alternative);
             }
 
             HardwareInputService service = serviceRef.get();
             if (service != null) {
-                service.onKeyboardStateReconciled(present, alternative);
+                service.onKeyboardStateReconciled(present, disabled, alternative);
             }
 
             updateWarningNotification(!alternative
                     && InputMethodSwitcher.isAltShiftEnabled(appContext));
 
-            if (!present || InputMethodSwitcher.isAltShiftActive(appContext)) {
+            if (!disabled
+                    && (!present || InputMethodSwitcher.isAltShiftActive(appContext))) {
                 KeyboardNotification.cancel(appContext);
             }
         }
@@ -645,7 +683,14 @@ public final class HardwareInputService extends InputMethodService {
             warningPosted = false;
         }
 
-        private void applyKeyboardState(boolean present, boolean alternative) {
+        private void applyKeyboardState(
+                boolean present, boolean disabled, boolean alternative) {
+            if (disabled) {
+                applyKeyboardDisabled();
+
+                return;
+            }
+
             if (present) {
                 applyKeyboardAttached();
 
@@ -653,6 +698,37 @@ public final class HardwareInputService extends InputMethodService {
             }
 
             applyKeyboardDetached(alternative);
+        }
+
+        /**
+         * A present-but-disabled keyboard cannot deliver key events. AltShift
+         * cannot enable it because the platform protects that operation with a
+         * signature permission, so the user gets recovery instructions instead
+         * of a misleading "waiting for keyboard" status.
+         */
+        private void applyKeyboardDisabled() {
+            KeyboardNotification.cancel(appContext);
+
+            mainHandler.post(() -> {
+                if (KeyboardPromptOverlay.showDisabled(
+                        appContext,
+                        this::openKeyboardRecovery,
+                        this::onDisabledPromptDismissed)) {
+                    return;
+                }
+
+                KeyboardNotification.showDisabled(appContext, keyboardName);
+            });
+        }
+
+        private void openKeyboardRecovery() {
+            KeyboardRecoveryActivity.start(appContext);
+        }
+
+        private void onDisabledPromptDismissed() {
+            if (keyboardDisabled) {
+                KeyboardNotification.showDisabled(appContext, keyboardName);
+            }
         }
 
         private void applyKeyboardAttached() {
@@ -856,6 +932,9 @@ public final class HardwareInputService extends InputMethodService {
         }
     }
 
-    private record State(boolean keyboardPresent, boolean alternativeImeAvailable) {
+    private record State(
+            boolean keyboardPresent,
+            boolean keyboardDisabled,
+            boolean alternativeImeAvailable) {
     }
 }
