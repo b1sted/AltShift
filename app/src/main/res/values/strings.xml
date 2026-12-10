@@ -110,8 +110,6 @@
     <string name="notification_keyboard_disabled_text_named">AltShift cannot receive keys from “%1$s” because Android disabled it. Tap for recovery steps.</string>
     <string name="notification_keyboard_disabled_action">Recovery steps</string>
     <string name="prompt_keyboard_reconnected">Keyboard reconnected</string>
-    <string name="prompt_keyboard_disabled">Keyboard disabled by system</string>
-    <string name="prompt_keyboard_disabled_action">Restore</string>
     <string name="prompt_dismiss">Dismiss</string>
 
     <string name="keyboard_recovery_title">Keyboard disabled</string>

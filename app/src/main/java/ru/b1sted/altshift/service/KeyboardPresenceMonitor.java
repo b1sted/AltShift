@@ -22,6 +22,13 @@ public final class KeyboardPresenceMonitor {
      * A physical keyboard can be absent, enabled, or present but disabled by
      * the platform. A disabled device is still enumerated by InputManager but
      * cannot deliver key events until it is enabled again.
+     *
+     * <p>A detached or folded-back keyboard looks exactly the same on vendor
+     * ROMs: the device stays enumerated with {@code isEnabled()} returning
+     * false, and the configuration flag is not a reliable discriminator. The
+     * state is therefore reported for every disabled keyboard, and callers
+     * must treat it as a keyboard that cannot deliver keys: the soft keyboard
+     * stays available and only a status notification explains the recovery.</p>
      */
     public record KeyboardState(boolean present, boolean disabled, String deviceName) {
         public static final KeyboardState ABSENT = new KeyboardState(false, false, null);

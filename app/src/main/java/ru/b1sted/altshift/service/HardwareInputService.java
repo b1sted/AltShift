@@ -296,10 +296,14 @@ public final class HardwareInputService extends InputMethodService {
         }
 
         Context viewContext = local.getRoot().getContext();
+        boolean stranded = !keyboardPresent && !alternativeImeAvailable;
+
         if (keyboardDisabled) {
+            // A disabled keyboard delivers no keys, so the soft keyboard must
+            // stay one tap away next to the recovery instructions.
             local.fallbackMessage.setText(
                     viewContext.getString(R.string.ime_fallback_keyboard_disabled_message));
-            local.switchKeyboardButton.setVisibility(View.GONE);
+            local.switchKeyboardButton.setVisibility(stranded ? View.GONE : View.VISIBLE);
             local.openKeyboardSettingsButton.setVisibility(View.VISIBLE);
             local.openKeyboardSettingsButton.setText(
                     R.string.ime_fallback_recovery_action);
@@ -308,8 +312,6 @@ public final class HardwareInputService extends InputMethodService {
 
             return;
         }
-
-        boolean stranded = !keyboardPresent && !alternativeImeAvailable;
 
         local.openKeyboardSettingsButton.setText(
                 R.string.ime_fallback_settings_action);
@@ -685,50 +687,31 @@ public final class HardwareInputService extends InputMethodService {
 
         private void applyKeyboardState(
                 boolean present, boolean disabled, boolean alternative) {
-            if (disabled) {
-                applyKeyboardDisabled();
-
-                return;
-            }
-
             if (present) {
                 applyKeyboardAttached();
 
                 return;
             }
 
+            // A disabled keyboard delivers no key events, so it must never keep
+            // the user away from the soft keyboard: the detach hand-off runs
+            // exactly as it does for a physically absent device.
             applyKeyboardDetached(alternative);
+
+            if (disabled) {
+                postDisabledHint();
+            }
         }
 
         /**
-         * A present-but-disabled keyboard cannot deliver key events. AltShift
+         * A present-but-disabled keyboard cannot deliver key events, and AltShift
          * cannot enable it because the platform protects that operation with a
-         * signature permission, so the user gets recovery instructions instead
-         * of a misleading "waiting for keyboard" status.
+         * signature permission. The soft keyboard hand-off has already run at
+         * this point, so only a non-intrusive status notification with the
+         * recovery steps is posted instead of a blocking prompt.
          */
-        private void applyKeyboardDisabled() {
-            KeyboardNotification.cancel(appContext);
-
-            mainHandler.post(() -> {
-                if (KeyboardPromptOverlay.showDisabled(
-                        appContext,
-                        this::openKeyboardRecovery,
-                        this::onDisabledPromptDismissed)) {
-                    return;
-                }
-
-                KeyboardNotification.showDisabled(appContext, keyboardName);
-            });
-        }
-
-        private void openKeyboardRecovery() {
-            KeyboardRecoveryActivity.start(appContext);
-        }
-
-        private void onDisabledPromptDismissed() {
-            if (keyboardDisabled) {
-                KeyboardNotification.showDisabled(appContext, keyboardName);
-            }
+        private void postDisabledHint() {
+            KeyboardNotification.showDisabled(appContext, keyboardName);
         }
 
         private void applyKeyboardAttached() {

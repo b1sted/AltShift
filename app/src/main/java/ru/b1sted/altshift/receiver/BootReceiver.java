@@ -127,16 +127,12 @@ public final class BootReceiver extends BroadcastReceiver {
             KeyboardPresenceMonitor.KeyboardState state =
                     KeyboardPresenceMonitor.readState(appContext);
             boolean keyboardPresent = state.present();
-            boolean keyboardDisabled = state.disabled();
 
             HardwareInputService.startKeyboardMonitor(appContext);
 
-            if (keyboardDisabled) {
-                KeyboardWatchdogService.reconcile(appContext, false, true);
-
-                return;
-            }
-
+            // A disabled keyboard delivers no keys, so it is reconciled exactly
+            // like a missing one: the monitor owns the soft keyboard hand-off
+            // and the recovery hint.
             if (!keyboardPresent) {
                 KeyboardWatchdogService.reconcile(appContext, false);
 
