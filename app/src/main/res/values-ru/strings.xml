@@ -105,8 +105,6 @@
     <string name="notification_keyboard_disabled_text_named">AltShift не может принимать клавиши с «%1$s»: Android отключил её. Нажмите, чтобы открыть инструкцию.</string>
     <string name="notification_keyboard_disabled_action">Инструкция</string>
     <string name="prompt_keyboard_reconnected">Клавиатура подключена</string>
-    <string name="prompt_keyboard_disabled">Клавиатура отключена системой</string>
-    <string name="prompt_keyboard_disabled_action">Восстановить</string>
     <string name="prompt_dismiss">Скрыть</string>
 
     <string name="keyboard_recovery_title">Клавиатура отключена</string>

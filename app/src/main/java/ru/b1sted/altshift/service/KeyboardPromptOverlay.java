@@ -76,22 +76,6 @@ public final class KeyboardPromptOverlay {
                 onDismissed);
     }
 
-    /**
-     * Shows a prompt for a keyboard that Android disabled at the input layer.
-     * The action opens recovery instructions; the app cannot re-enable the
-     * device itself because the platform protects that operation with a
-     * signature permission.
-     */
-    public static boolean showDisabled(
-            Context context, Runnable onHelp, Runnable onDismissed) {
-        return show(
-                context,
-                R.string.prompt_keyboard_disabled,
-                R.string.prompt_keyboard_disabled_action,
-                onHelp,
-                onDismissed);
-    }
-
     private static boolean show(
             Context context,
             int messageResId,
